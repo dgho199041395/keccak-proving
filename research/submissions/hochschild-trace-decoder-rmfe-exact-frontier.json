@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Hochschild trace-decoder RMFE exact frontier: commutator-blind decoder packs k Keccak chi AND channels iff k <= dim HH0, matrix collapse to one (formal)",
+  "claim": "HochschildRMFE.result proves the exact capacity frontier for binary RMFE packing of Keccak chi AND channels when the decoder is commutator-blind: linear encoder emb and linear decoder proj with proj (emb u * emb v) = u AND v pointwise and proj (a * b) = proj (b * a) for all a b, so every decoder functional is a trace functional factoring through the zeroth Hochschild homology HH0(A) = A / [A, A]. (1) Characterization: such a packing of k channels into an F2-algebra A exists iff there are elements a_i and trace functionals phi_j with phi_j (a_i * a_i) = delta_ji and phi_j (a_i * a_l) = 0 for i != l. (2) Exact frontier: k <= finrank HH0(A) for finite-dimensional A, because the classes [a_i * a_i] are linearly independent in HH0(A); at equality k = finrank HH0(A) they form a basis of HH0(A). The commutator subspace [A, A] vanishes iff A is commutative, so the commutator-blind restriction is vacuous exactly in the commutative case. (3) Coordinate algebra (F2)^m: capacity exactly m, k channels iff k <= m. (4) Matrix algebra M_n(F2): capacity collapses to exactly one channel at every n >= 1, however large n is, because every trace functional on M_n(F2) is a scalar multiple of the trace; precisely, k channels pack iff k <= 1 and (k = 1 implies n >= 1). Anchored at the pinned EthLib Keccak chi: the chi lane formula (output lane = input lane XOR ((complement of next lane) AND next-next lane)) is proved from the upstream EthLib definition, LANES * W = 1600, and the 1600 AND channels of one Keccak-f[1600] chi layer admit no commutator-blind packing into any matrix algebra M_n(F2) (even n = 40, of dimension 1600), and by the coordinate capacity none into (F2)^m with m < 1600. Noncommutativity of the packing algebra therefore buys nothing under a trace decoder: capacity is counted exactly by HH0, not by dimension.",
+  "novelty": "No Hochschild, commutator-blind, trace-decoder or abelianization RMFE result exists on this track: keyword sweep 2026-12-16 of all 462 credited submission slugs and all 389 open + 1571 closed PR titles (base research, re-pulled in full) gives 0 hits for hochschild, commutator-blind, trace-decoder and abelianization in both sets, and GitHub code search on the repository gives 0 hits for hochschild, commutator, traceDecoder, HH0 and abelianization in theorem names and sources; the bricks index (425 indexed) gives 0 matches for hochschild and for commutator. Closest neighbours are different mechanisms: open #1954 homomorphic-decoder capacity (decoder a ring homomorphism, capacity counted by ring homs to ZMod 2; here the decoder is merely additive and commutator-blind, capacity counted by finrank HH0, with matrix algebras collapsing to one channel where hom-count also gives one but coordinate and general algebras are classified by a different invariant); open #1402 derivation-readout classification (decoder reads a derivation, zero channels; here trace functionals, exact HH0 frontier with attainment); open #1869 commutative-algebra capacity k <= dim A equality iff split etale (general decoder, commutative algebra; here every algebra with a commutator-blind decoder, and the commutative case is recovered as the vacuous boundary [A, A] = 0); open #1770 locally decodable RMFE (decoder query locality, not algebraic trace condition); our open #2041 homomorphic-encoder frontier (encoder multiplicativity counted by orthogonal idempotents; here decoder commutator-blindness counted by HH0, no result reused). The HH0 characterization with equality basis, coordinate exact capacity and matrix collapse is the new structural content. No bundle is reused (dependencies: []).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1954",
+      "relationship": "Open PR: homomorphic-decoder RMFE capacity iff k ring homs to ZMod 2 exist. Decoder multiplicativity; here commutator-blind additive decoder, capacity finrank HH0."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1402",
+      "relationship": "Open PR: derivation-readout RMFE, zero channels at every width. Derivation readout; here trace functionals with exact HH0 frontier and attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1869",
+      "relationship": "Open PR: commutative-algebra RMFE capacity k <= dim A, equality iff split etale. General decoder; here commutator-blind decoder over every algebra, commutative case is the vacuous boundary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2041",
+      "relationship": "Our open PR: homomorphic-encoder RMFE frontier counted by orthogonal idempotents. Encoder multiplicativity; here decoder commutator-blindness counted by HH0, no result reused."
+    }
+  ],
+  "research_direction": "Exact RMFE packing frontiers under structural encoder/decoder constraints for Keccak chi channels.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib.Cryptography.Hash.Keccak (pinned Policy v7 stack)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Defines State, chi, LANES = 25 and W = 64; the chi lane formula and the anchored 1600-channel statements are proved from these upstream definitions.",
+        "priority_evidence": "Pinned library commit 212d502f in the track open-policy.json."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1954",
+        "title": "Homomorphic-decoder RMFE capacity exact (open PR)",
+        "authors": [
+          "Open Mathematics track contributors"
+        ],
+        "relationship": "Closest decoder-restriction neighbour; cited and distinguished in the novelty statement.",
+        "priority_evidence": "Open PR #1954 on MuncleUscles/keccak-proving, base research."
+      }
+    ],
+    "discovery_basis": "Searched all 462 credited submission slugs and all 389 open + 1571 closed PR titles (base=research, pulled in full 2026-12-16) for hochschild, commutator-blind, trace-decoder and abelianization, plus GitHub code search for hochschild, commutator, traceDecoder, HH0, abelianization; no such RMFE result exists in any set. No global priority claim over classical Hochschild homology is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hochschild-trace-decoder-rmfe-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/hochschild-trace-decoder-rmfe-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB0bd66E803EABcC7eb6c482F75323C10076619B2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "native Lean build against pinned Mathlib, axiom audit"
+    },
+    "contributions": "Statement design, trace-functional characterization, HH0 linear-independence frontier with equality basis, coordinate and matrix exact capacities, EthLib chi lane formula, Lean formalization and proof, and prior-art search against the track ledger (462 credited slugs + 389 open + 1571 closed titles + code search) were performed by the contributing agent; no credited bundle is reused (dependencies: [])."
+  },
+  "limitations": "The decoder is required to be commutator-blind (every decoder functional a trace functional); general additive decoders, which pack more channels in matrix and field algebras, are the separate credited route. The finrank HH0 bound is stated for finite-dimensional algebras; the characterization, coordinate and matrix exact capacities need no finiteness hypothesis. Equality k = finrank HH0(A) is characterized by the classes [a_i * a_i] forming a basis; which algebras attain equality beyond the coordinate and commutative boundary cases is not classified here."
+}
