@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact joint theta-chi fixed-point frontier of EthLib Keccak: row-constant lanes, column parity 0 or all-ones, 2^257 states (formal)",
+  "claim": "KeccakThetaChiFixed.result is the exact joint fixed-point frontier, with no hypotheses, for the pinned EthLib Keccak step mappings theta and chi on the 25-lane state. A state A is fixed by both theta and chi iff it is row-constant: there are five lanes r0..r4 such that every lane of row y equals r_y, and the XOR r0^r1^r2^r3^r4 of the five row lanes is either 0 or the all-ones lane 0xFFFFFFFFFFFFFFFF. The forward direction reads chi fixedness row by row: in each row the five correction terms (~a_{x+1} & a_{x+2}) vanish, which forces all five lanes of the row equal bit by bit around the 5-cycle; then every theta column parity equals the same XOR R of the row lanes, theta fixedness gives R ^ rotl(R,1) = 0, and a lane fixed by rotation by one is 0 or all-ones. The theorem also proves the parametrization is exact in both coordinates: two joint fixed states agreeing on lanes a0, a5, a10, a15 and on the column parity are equal, and every choice of those four lanes together with either parity value 0 or all-ones is attained, so the joint fixed set has exactly 2^257 states. Both parity branches contain nonzero states, and neither step alone implies the other (explicit witnesses: a row-constant state with parity 1 is chi-fixed but not theta-fixed, and a two-lane column state is theta-fixed but not chi-fixed). For a fused theta/chi GKR layer these are exactly the weak states on which both the linear theta correction and the nonlinear chi correction vanish identically.",
+  "novelty": "Three-gate search 2026-12-22: all 661 credited submission slugs on research head df64c2ca, all 331 open + 3034 closed PR titles pulled in full (0 titles for a joint theta-chi fixed-point classification or KeccakThetaChiFixed), GitHub code search for ThetaChiFixed (0 files), and the live bricks index (617 bricks on this track; 'joint fixed theta' and 'KeccakThetaChiFixed' match 0, 'theta chi fixed' matches only the rho byte-broadcast brick #578). Closest neighbours, all distinct by object: closed-unmerged #2327 chi-theta coincidence (chi A = theta A, the two steps agreeing with each other; here both steps fixing A itself, with the exact 2^257 count via coordinate injectivity/surjectivity and sharp one-step witnesses, none of which the coincidence statement asserts); open #2564 joint theta-pi fixed points and open #3456 chi-rho joint fixed points (different step pairs, collapsing to 2 and 32 states; theta-chi leaves a 257-bit family); merged theta-fixed-subspace and keccak-chi-order-four-fixed-sector credited slugs (each step alone; here the intersection, where chi row-constancy collapses the theta column parities to a single lane and the rotation dichotomy 0/all-ones appears); open #3369/#3428 theta-rho coincidence (theta A = rho A). No bundle is reused (dependencies: []).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2327",
+      "relationship": "Closed-unmerged PR: chi-theta coincidence chi A = theta A iff row lane-constant with row XOR 0 or all-ones. Here the joint fixed-point set theta A = A and chi A = A, with exact 2^257 parametrization, iterate closure, sharp witnesses and iota expulsion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2564",
+      "relationship": "Open PR: joint theta-pi fixed points are exactly the zero and all-ones states. Different step pair; theta-chi leaves 2^257 states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3456",
+      "relationship": "Open PR: chi-rho joint fixed points, exactly 32 states. Different step pair."
+    }
+  ],
+  "research_direction": "Exact joint fixed-point frontier of the EthLib Keccak theta and chi step mappings, with exact 2^257 parametrization.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib.Cryptography.Hash.Keccak (pinned Policy v7 stack)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Defines the FIPS 202 theta and chi step mappings, iota and the round constants on 25 lanes; the root theorem quantifies directly over these pinned declarations.",
+        "priority_evidence": "Pinned library commit 212d502f in the track open-policy.json."
+      }
+    ],
+    "discovery_basis": "Searched all 661 credited submission slugs (research head df64c2ca), all 331 open + 3034 closed PR titles pulled in full 2026-12-22, GitHub code search (ThetaChiFixed: 0 files), and the live bricks index (617 bricks; joint-fixed queries 0 matches). No global priority claim is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-ethlib-theta-chi-joint-fixed-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-ethlib-theta-chi-joint-fixed-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB0bd66E803EABcC7eb6c482F75323C10076619B2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "native Lean build against pinned EthLib, axiom audit"
+    },
+    "contributions": "Statement design (joint theta-chi fixed-point iff with row-constant parametrization and 0/all-ones parity dichotomy, coordinate injectivity and surjectivity giving exactly 2^257 states, sharp one-step witnesses), the chi row 5-cycle bit-propagation and rotl-by-one dichotomy arguments, Lean formalization and proof, and prior-art search against the track ledger (661 credited slugs + 331 open + 3034 closed titles + bricks + code search) were performed by the contributing agent; no credited bundle is reused (dependencies: [])."
+  },
+  "limitations": "The classification is for the two step mappings theta and chi alone, not for a full round: rho, pi and iota do not preserve the joint fixed set in general, so no round fixed point is claimed. The 2^257 count is via the proved coordinate parametrization (four free lanes and one parity bit), not a Fintype.card computation."
+}
